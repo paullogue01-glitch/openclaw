@@ -32,6 +32,24 @@ vi.mock("../../process/command-queue.js", () => ({
   resetAllLanes: () => resetAllLanes(),
 }));
 
+vi.mock("../../infra/process-respawn.js", () => ({
+  restartGatewayProcessWithFreshPid: () => ({ mode: "skipped", detail: "OPENCLAW_NO_RESPAWN" }),
+}));
+
+vi.mock("../../process/restart-recovery.js", () => ({
+  createRestartIterationHook: (onRestart: () => void) => {
+    let first = true;
+    return () => {
+      if (first) {
+        first = false;
+        return false;
+      }
+      onRestart();
+      return true;
+    };
+  },
+}));
+
 vi.mock("../../logging/subsystem.js", () => ({
   createSubsystemLogger: () => gatewayLog,
 }));
