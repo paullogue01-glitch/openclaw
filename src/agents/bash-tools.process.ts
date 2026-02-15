@@ -65,9 +65,14 @@ const processSchema = Type.Object({
   offset: Type.Optional(Type.Number({ description: "Log offset" })),
   limit: Type.Optional(Type.Number({ description: "Log length" })),
   timeout: Type.Optional(
-    Type.Number({
-      description: "For poll: wait up to this many milliseconds before returning",
-    }),
+    Type.Union([
+      Type.Number({
+        description: "For poll: wait up to this many milliseconds before returning",
+      }),
+      Type.String({
+        description: "For poll: wait up to this many milliseconds before returning",
+      }),
+    ]),
   ),
 });
 
