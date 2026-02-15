@@ -16,6 +16,17 @@ RUN if [ -n "$OPENCLAW_DOCKER_APT_PACKAGES" ]; then \
       rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*; \
     fi
 
+# ByteFang: Install Python3 + agentic tool libraries
+# Matches capabilities from llama-spark/qwen_agent_tools.py
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      python3 python3-pip python3-venv unzip curl && \
+    pip3 install --no-cache-dir --break-system-packages \
+      numpy pandas matplotlib reportlab fpdf2 pypdf Pillow requests \
+      tzlocal youtube-transcript-api && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
+
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY ui/package.json ./ui/package.json
 COPY patches ./patches
